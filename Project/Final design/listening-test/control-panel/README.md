@@ -1,9 +1,9 @@
 # Listening-test control panel
 
 > **MiniDSP automation: setup on the PC in the listening room (status 27-Nov-2026).**
-> The 2x4 HD gain automation is unit-tested (`python3 -m unittest discover -s tests`, 47 tests)
-> and the CLI steps of the first hardware check **passed on the real box** from the laptop on
-> 27-Nov-2026 (results under **First hardware check**). On a new PC:
+> **It works on the real box.** On 27-Nov-2026 the laptop by the IEC room ran the first hardware check,
+> loaded the System D filters from the panel (checked by ear) and drove a complete solo round over USB
+> (results under **First hardware check**). Unit tests: `python3 -m unittest discover -s tests` (57). On a new PC:
 > 1. `bash minidsp/setup_minidsp.sh` installs minidsp-rs v0.1.12 into `~/.local/bin` (no sudo).
 > 2. `bash minidsp/setup_minidsp.sh --udev` installs the USB rule (sudo), then replug the MiniDSP.
 > 3. Work through **First hardware check** below with the amplifier off (step 7 loads the crossover
@@ -215,6 +215,15 @@ $ minidsp --usb 2752:0011 output 1 gain -- 0        # exit 0, no output
 
 **Timing:** setting both outputs (two CLI calls in a row) took **0.11–0.12 s** in three tries, so the
 solo round's fixed 2.5 s lead (`SoloLink.LEAD`) has plenty of margin and was left unchanged.
+
+**Filters:** step 7, **Load System D filters**, ran from the panel on the laptop with no error, and the crossover
+was checked by ear afterwards (woofer only / mid+tweeter only on the switchboard): it sounded right. The official
+miniDSP plugin was not used.
+
+**Solo round 1S (27-Nov-2026, 13:03–13:16):** the first real round over USB, Part A on. Every one of the 13
+gain sets in the panel log succeeded with no error, and Part B got exactly the hidden order D, L, H, D
+(Out 1 −5.8, −11.6, 0, −5.8 dB, Out 2 0 dB). The phone drove everything; nobody was outside. The box was
+left at the design (−5.8 / 0) when it was unplugged.
 
 Still open: whether the gains survive a MiniDSP power cycle. It does not matter for a session, because the
 panel sends both gains before every sample and puts the design back between parts.
