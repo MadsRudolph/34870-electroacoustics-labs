@@ -1,5 +1,8 @@
 # Listening test (Task 4), IEC listening room
 
+> The reusable version of this test lives in its own public repo: **https://github.com/MadsRudolph/listening-test-kit**
+> (plan in its `PRODUCT_PLAN.md`). This folder stays the record of our own test: results, answers and voice cues.
+
 | File | What |
 |---|---|
 | `ListeningTest_Operator.pdf` | readiness checklist, electrical check, roles, procedure, sample orders, what to do afterwards. Stays **outside** the room |
